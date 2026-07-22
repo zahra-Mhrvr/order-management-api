@@ -15,3 +15,27 @@ def health_check():
             "status": "running"
         }
     )
+
+@main.route("/", methods=["GET"])
+def home():
+    return jsonify({"message": "Order Management API"})
+
+
+@main.route("/info", methods=["GET"])
+def api_info():
+    return jsonify(
+        {
+            "name": "Order Management API",
+            "version": "1.0",
+            "status": "running"
+        }
+    )
+
+@main.route("/orders/<int:order_id>", methods=["GET"])
+def get_order(order_id):
+    return jsonify(
+        {
+            "order_id": order_id,
+            "status": "processing"
+        }
+    )
