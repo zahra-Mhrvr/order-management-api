@@ -1,7 +1,7 @@
 from flask import Flask
 
 from app.config import DevelopmentConfig
-
+from app.routes import main
 
 def create_app():
 
@@ -10,5 +10,7 @@ def create_app():
     app.config.from_object(
         DevelopmentConfig
     )
+
+    app.register_blueprint(main)
 
     return app
