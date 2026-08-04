@@ -4,6 +4,7 @@ from app.config import DevelopmentConfig
 from app.routes import main
 from app.api.products.routes import products_bp
 from app.api.orders.routes import orders_bp
+from app.api.auth.routes import auth_bp
 
 def create_app():
 
@@ -22,5 +23,9 @@ def create_app():
     app.register_blueprint(
     orders_bp,
     url_prefix="/api"
-    )   
+    ) 
+    app.register_blueprint(
+    auth_bp,
+    url_prefix="/api"
+    )  
     return app
