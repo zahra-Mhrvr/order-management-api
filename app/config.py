@@ -7,6 +7,12 @@ class DevelopmentConfig:
     TESTING = False
     SECRET_KEY = "development-secret"
 
+    SQLALCHEMY_DATABASE_URI = (
+        "sqlite:///order_management.db"
+    )
+
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
 
 class TestingConfig:
 

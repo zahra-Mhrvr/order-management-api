@@ -5,6 +5,7 @@ from app.routes import main
 from app.api.products.routes import products_bp
 from app.api.orders.routes import orders_bp
 from app.api.auth.routes import auth_bp
+from app.extensions import db, migrate
 
 def create_app():
 
@@ -12,6 +13,12 @@ def create_app():
 
     app.config.from_object(
         DevelopmentConfig
+    )
+    db.init_app(app)
+
+    migrate.init_app(
+        app,
+        db
     )
 
     app.register_blueprint(main)
