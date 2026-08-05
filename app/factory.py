@@ -16,6 +16,8 @@ def create_app():
     )
     db.init_app(app)
 
+    from app.infrastructure.models import ProductModel
+
     migrate.init_app(
         app,
         db
